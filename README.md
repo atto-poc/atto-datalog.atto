@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Fact tables, rule compiler, semi-naive evaluator, provenance index. Use explicit state owners and bounded typed messages.
+
+### Algorithm and implementation order
+Parse a finite positive Datalog subset; use indexed joins and delta relations to compute least fixed point. Reject unsafe variables, then add stratified negation separately.
+
+### Executable acceptance workload
+Compute ancestor and reachability on small graphs; compare to naive fixed point, test cycles, duplicate facts and invalid rules.
+
+### Formal obligations
+Soundness/completeness relative to finite positive rules; termination over finite domain. Document assumptions, model bounds and counterexamples; model evidence does not certify guest execution.
+
+### Benchmark
+Facts/sec, join work, iterations and memory. Pin workload, compiler/source SHAs, environment and actual runner; record raw measurements.
+
+### Delivery gates
+- Deterministic Atto fixture with independent oracle and negative tests.
+- Real guest integration and bounded-resource/failure tests, when authorized.
+- Formal checks and applicable backend parity; AOT/zero-guest-GC require measured evidence. Host-only and zero-step CI are not guest evidence.
+<!-- /atto-poc-implementation-v2 -->
